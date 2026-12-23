@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنجليش برو | تعلم الإنجليزية من الصفر بطريقة ممتعة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Nunito for playful rounded look -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tone.js for sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Tajawal', 'sans-serif'],
+                        english: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        duo: {
+                            green: '#58cc02',
+                            greenDark: '#46a302',
+                            blue: '#1cb0f6',
+                            blueDark: '#1899d6',
+                            purple: '#ce82ff',
+                            purpleDark: '#a568cc',
+                            orange: '#ff9600',
+                            orangeDark: '#e58700',
+                            red: '#ff4b4b',
+                            redDark: '#ea2b2b',
+                            yellow: '#ffc800',
+                            yellowDark: '#e5b400',
+                            gray: '#e5e5e5',
+                            grayDark: '#afafaf',
+                            text: '#3c3c3c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f7f7f7;
+            color: #3c3c3c;
+            overflow-x: hidden;
+        }
+        
+        /* Duolingo 3D Button Styles */
+        .btn-3d {
+            transition: all 0.1s ease;
+            border-bottom-width: 4px;
+            user-select: none;
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            border-bottom-width: 0px !important;
+            margin-bottom: 4px;
+        }
+        .btn-3d-lg {
+            transition: all 0.1s ease;
+            border-bottom-width: 6px;
+            user-select: none;
+        }
+        .btn-3d-lg:active {
+            transform: translateY(6px);
+            border-bottom-width: 0px !important;
+            margin-bottom: 6px;
+        }
+
+        /* Path Winding Animation */
+        .node-pulse {
+            animation: pulse-ring 2s infinite;
+        }
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(88, 204, 2, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(88, 204, 2, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(88, 204, 2, 0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cecece; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #afafaf; }
+
+        /* Confetti animation for rewards */
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-60px) scale(1.5); opacity: 0; }
+        }
+        .xp-float {
+            animation: floatUp 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-white md:bg-gray-50 min-h-screen flex flex-col">
+
+    <!-- Top Navigation / Stats Bar (Sticky) -->
+    <header class="sticky top-0 z-40 bg-white border-b-2 border-gray-200 px-4 py-3 shadow-sm">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-2 cursor-pointer" onclick="switchView('learn')">
+                <div class="w-10 h-10 bg-duo-green rounded-2xl flex items-center justify-center text-white text-2xl shadow-inner border-b-4 border-duo-greenDark">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                </div>
+                <span class="font-black text-2xl text-duo-green tracking-tight hidden sm:inline">إنجليش برو</span>
+            </div>
+
+            <!-- Live Stats -->
+            <div class="flex items-center gap-3 sm:gap-6 font-extrabold text-base sm:text-lg">
+                <!-- Streak -->
+                <div class="flex items-center gap-1.5 text-duo-orange" title="أيام الحماس المتتالية">
+                    <i class="fa-solid fa-fire text-xl"></i>
+                    <span id="stat-streak">3</span>
+                </div>
+                <!-- Gems / Coins -->
+                <div class="flex items-center gap-1.5 text-duo-blue cursor-pointer" onclick="switchView('shop')" title="العملات الذهبية للجوائز">
+                    <i class="fa-solid fa-gem text-xl"></i>
+                    <span id="stat-gems">150</span>
+                </div>
+                <!-- XP -->
+                <div class="flex items-center gap-1.5 text-duo-yellowDark" title="نقاط الخبرة">
+                    <i class="fa-solid fa-star text-xl text-duo-yellow"></i>
+                    <span id="stat-xp">450</span>
+                </div>
+                <!-- Hearts -->
+                <div class="flex items-center gap-1.5 text-duo-red" title="قلوب لا نهائية - مجاني بالكامل بدون اشتراك">
+                    <i class="fa-solid fa-heart text-xl"></i>
+                    <span id="stat-hearts" class="text-xl leading-none">∞</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main App Layout -->
+    <div class="flex-1 flex max-w-5xl w-full mx-auto relative">
+        
+        <!-- Desktop Sidebar Navigation -->
+        <aside class="hidden md:flex flex-col w-60 p-4 gap-2 sticky top-20 h-[calc(100vh-5rem)]">
+            <button onclick="switchView('learn')" id="nav-learn" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-2xl font-extrabold text-lg border-2 border-transparent hover:bg-gray-100 transition text-duo-blue bg-blue-50 border-duo-blue/30">
+                <i class="fa-solid fa-map-location-dot text-2xl w-8 text-center"></i>
+                <span>مسار التعلم</span>
+            </button>
+            <button onclick="switchView('grammar')" id="nav-grammar" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-2xl font-extrabold text-lg border-2 border-transparent hover:bg-gray-100 transition text-gray-500">
+                <i class="fa-solid fa-book-open text-2xl w-8 text-center text-duo-green"></i>
+                <span>القواعد (الجرامر)</span>
+            </button>
+            <button onclick="switchView('speaking')" id="nav-speaking" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-2xl font-extrabold text-lg border-2 border-transparent hover:bg-gray-100 transition text-gray-500">
+                <i class="fa-solid fa-microphone-lines text-2xl w-8 text-center text-duo-red"></i>
+                <span>مختبر التحدث</span>
+            </button>
+            <button onclick="switchView('leaderboard')" id="nav-leaderboard" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-2xl font-extrabold text-lg border-2 border-transparent hover:bg-gray-100 transition text-gray-500">
+                <i class="fa-solid fa-trophy text-2xl w-8 text-center text-duo-yellow"></i>
+                <span>المتصدرين</span>
+            </button>
+            <button onclick="switchView('shop')" id="nav-shop" class="nav-btn flex items-center gap-4 px-4 py-3 rounded-2xl font-extrabold text-lg border-2 border-transparent hover:bg-gray-100 transition text-gray-500">
+                <i class="fa-solid fa-store text-2xl w-8 text-center text-duo-purple"></i>
+                <span>متجر الجوائز</span>
+            </button>
+
+            <!-- Daily Goal Card -->
+            <div class="mt-auto bg-white border-2 border-gray-200 rounded-2xl p-4">
+                <h4 class="font-bold text-gray-700 mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-bullseye text-duo-red"></i>
+                    الهدف اليومي
+                </h4>
+                <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden mb-1">
+                    <div id="daily-goal-bar" class="bg-duo-yellow h-full rounded-full transition-all duration-500" style="width: 40%;"></div>
+                </div>
+                <p class="text-xs font-bold text-gray-500 text-left" dir="ltr"><span id="daily-goal-text">20</span> / 50 XP</p>
+            </div>
+        </aside>
+
+        <!-- Dynamic Main Content Container -->
+        <main class="flex-1 p-4 pb-24 md:pb-8 max-w-2xl mx-auto w-full">
+            
+            <!-- VIEW 1: LEARN PATH -->
+            <section id="view-learn" class="space-y-8">
+                <!-- Welcome Banner -->
+                <div class="bg-gradient-to-l from-duo-blue to-blue-400 text-white rounded-3xl p-6 shadow-md border-b-4 border-duo-blueDark flex items-center justify-between">
+                    <div>
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 inline-block">مجاني 100%</span>
+                        <h1 class="text-2xl sm:text-3xl font-black mb-1">رحلتك لإتقان الإنجليزية</h1>
+                        <p class="text-blue-50 font-medium text-sm sm:text-base">من الصفر وحتى الاحتراف في 5 مستويات تفاعلية ومسابقات وجوائز!</p>
+                    </div>
+                    <div class="text-5xl hidden sm:block animate-bounce">🦉</div>
+                </div>
+
+                <!-- Level Modules Path (Generated via JS) -->
+                <div id="learning-path" class="space-y-10 pb-12"></div>
+            </section>
+
+            <!-- VIEW 1.5: GRAMMAR GUIDE -->
+            <section id="view-grammar" class="hidden space-y-6">
+                <div class="bg-gradient-to-l from-duo-green to-green-400 text-white rounded-3xl p-6 shadow-md border-b-4 border-duo-greenDark flex items-center justify-between">
+                    <div>
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold mb-2 inline-block">مفتوح ومجاني بدون اشتراك ♾️</span>
+                        <h2 class="text-2xl sm:text-3xl font-black mb-1">دليل القواعد (الجرامر)</h2>
+                        <p class="text-green-50 font-medium text-sm sm:text-base">شرح مبسط وأمثلة ناطقة لكل قواعد الإنجليزية من الصفر!</p>
+                    </div>
+                    <div class="text-5xl hidden sm:block">📚</div>
+                </div>
+
+                <div id="grammar-list" class="space-y-5">
+                    <!-- Generated via JS -->
+                </div>
+            </section>
+
+            <!-- VIEW 1.75: SPEAKING LAB & STORIES (DUOLINGO KILLER FEATURE) -->
+            <section id="view-speaking" class="hidden space-y-6">
+                <div class="bg-gradient-to-l from-duo-red to-rose-400 text-white rounded-3xl p-6 shadow-md border-b-4 border-duo-redDark flex items-center justify-between">
+                    <div>
+                        <span class="bg-white/20 px-3 py-1 rounded-full text-xs font-bold mb-2 inline-block">ميزة حصرية مجانية 🎤</span>
+                        <h2 class="text-2xl sm:text-3xl font-black mb-1">مختبر التحدث والقصص</h2>
+                        <p class="text-rose-50 font-medium text-sm sm:text-base">تدرّب على نطق الإنجليزية بصوتك مباشرة، واقرأ محادثات واقعية مترجمة!</p>
+                    </div>
+                    <div class="text-5xl hidden sm:block">🎙️</div>
+                </div>
+
+                <!-- Live Microphone Practice Card -->
+                <div class="bg-white border-2 border-gray-200 rounded-3xl p-6 shadow-sm space-y-5 text-center">
+                    <div class="flex items-center justify-between text-sm font-bold text-gray-500">
+                        <span class="bg-blue-50 text-duo-blue px-3 py-1 rounded-full">تحدي النطق اليومي</span>
+                        <span id="speak-counter">1 / 4</span>
+                    </div>
+
+                    <div class="py-4 space-y-2">
+                        <p id="speak-target-en" class="font-english text-2xl sm:text-3xl font-black text-gray-800" dir="ltr">Good morning, how are you today?</p>
+                        <p id="speak-target-ar" class="text-gray-500 font-bold text-lg">صباح الخير، كيف حالك اليوم؟</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="speakTargetSentence()" class="bg-duo-blue text-white px-6 py-3 rounded-2xl font-black btn-3d border-duo-blueDark flex items-center gap-2">
+                            <i class="fa-solid fa-volume-high"></i>
+                            <span>استمع للجملة</span>
+                        </button>
+                        <button id="mic-btn" onclick="startSpeechCheck()" class="bg-duo-red text-white px-8 py-3 rounded-2xl font-black btn-3d border-duo-redDark flex items-center gap-2">
+                            <i class="fa-solid fa-microphone"></i>
+                            <span id="mic-btn-text">اضغط وتحدث</span>
+                        </button>
+                        <button onclick="nextSpeakSentence()" class="bg-gray-100 text-gray-700 px-5 py-3 rounded-2xl font-black btn-3d border-gray-300 flex items-center gap-2">
+                            <span>الجملة التالية</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                    </div>
+
+                    <div id="speech-result" class="hidden rounded-2xl p-4 font-bold text-sm sm:text-base"></div>
+                </div>
+
+                <!-- Interactive Real-life Stories -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-black text-gray-800 flex items-center gap-2">
+                        <i class="fa-solid fa-comments text-duo-purple"></i>
+                        محادثات واقعية (استمع وكرر)
+                    </h3>
+                    <div id="stories-list" class="space-y-4">
+                        <!-- Generated via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: LEADERBOARD (COMPETITIONS) -->
+            <section id="view-leaderboard" class="hidden space-y-6">
+                <div class="text-center py-4">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-yellow-100 text-duo-yellow rounded-full text-4xl mb-3 border-4 border-duo-yellow">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <h2 class="text-3xl font-black text-gray-800">دوري الأبطال الأسبوعي</h2>
+                    <p class="text-gray-500 font-bold mt-1">نافس المتعلمين واكسب جوائز وعملات ذهبية كل أسبوع!</p>
+                </div>
+
+                <div class="bg-white border-2 border-gray-200 rounded-3xl overflow-hidden shadow-sm">
+                    <div id="leaderboard-list" class="divide-y-2 divide-gray-100">
+                        <!-- Generated via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: REWARDS SHOP -->
+            <section id="view-shop" class="hidden space-y-6">
+                <div class="bg-gradient-to-l from-duo-purple to-purple-400 text-white rounded-3xl p-6 shadow-md border-b-4 border-duo-purpleDark flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-black mb-1">متجر الجوائز والأوسمة</h2>
+                        <p class="text-purple-100 font-medium">استبدل عملاتك الذهبية بترقيات، قلوب إضافية، وأوسمة شرف!</p>
+                    </div>
+                    <div class="bg-white/20 px-4 py-2 rounded-2xl flex items-center gap-2 text-2xl font-black">
+                        <i class="fa-solid fa-gem text-blue-200"></i>
+                        <span id="shop-gems">150</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="shop-items">
+                    <!-- Generated via JS -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t-2 border-gray-200 px-2 py-2 flex justify-around items-center z-40">
+        <button onclick="switchView('learn')" class="mob-nav-btn flex flex-col items-center gap-1 p-2 text-duo-blue">
+            <i class="fa-solid fa-map-location-dot text-2xl"></i>
+            <span class="text-xs font-bold">تعلم</span>
+        </button>
+        <button onclick="switchView('grammar')" class="mob-nav-btn flex flex-col items-center gap-1 p-2 text-gray-400">
+            <i class="fa-solid fa-book-open text-2xl"></i>
+            <span class="text-xs font-bold">القواعد</span>
+        </button>
+        <button onclick="switchView('speaking')" class="mob-nav-btn flex flex-col items-center gap-1 p-2 text-gray-400">
+            <i class="fa-solid fa-microphone-lines text-2xl"></i>
+            <span class="text-xs font-bold">التحدث</span>
+        </button>
+        <button onclick="switchView('leaderboard')" class="mob-nav-btn flex flex-col items-center gap-1 p-2 text-gray-400">
+            <i class="fa-solid fa-trophy text-2xl"></i>
+            <span class="text-xs font-bold">المنافسة</span>
+        </button>
+        <button onclick="switchView('shop')" class="mob-nav-btn flex flex-col items-center gap-1 p-2 text-gray-400">
+            <i class="fa-solid fa-store text-2xl"></i>
+            <span class="text-xs font-bold">الجوائز</span>
+        </button>
+    </nav>
+
+    <!-- QUIZ / LESSON MODAL (FULLSCREEN OVERLAY) -->
+    <div id="quiz-modal" class="fixed inset-0 bg-white z-50 hidden flex-col">
+        <!-- Quiz Top Bar -->
+        <div class="max-w-3xl w-full mx-auto px-4 py-6 flex items-center gap-4">
+            <button onclick="closeQuiz()" class="text-gray-400 hover:text-gray-600 text-2xl transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex-1 bg-gray-200 h-4 rounded-full overflow-hidden">
+                <div id="quiz-progress-bar" class="bg-duo-green h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <div class="flex items-center gap-1 text-duo-red font-black text-xl">
+                <i class="fa-solid fa-heart"></i>
+                <span id="quiz-hearts">∞</span>
+            </div>
+        </div>
+
+        <!-- Quiz Content Area -->
+        <div class="flex-1 flex flex-col justify-center max-w-2xl w-full mx-auto px-4 pb-10">
+            <span id="quiz-level-badge" class="text-sm font-extrabold text-duo-purple uppercase mb-2 tracking-wide">المستوى التأسيسي</span>
+            <h2 id="quiz-question" class="text-2xl sm:text-3xl font-black text-gray-800 mb-8 leading-snug">كيف تقول "مرحباً" باللغة الإنجليزية؟</h2>
+
+            <!-- Audio Button (Speech Synthesis) -->
+            <button id="quiz-speak-btn" onclick="speakCurrentWord()" class="hidden mb-6 self-start bg-duo-blue text-white px-5 py-3 rounded-2xl btn-3d border-duo-blueDark font-bold flex items-center gap-3">
+                <i class="fa-solid fa-volume-high text-xl"></i>
+                <span>استمع للنطق</span>
+            </button>
+
+            <!-- Options Grid -->
+            <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Buttons injected via JS -->
+            </div>
+        </div>
+
+        <!-- Quiz Bottom Action Bar / Feedback Banner -->
+        <div id="quiz-footer" class="border-t-2 border-gray-200 py-6 px-4 bg-white transition-colors duration-200">
+            <div class="max-w-3xl mx-auto flex items-center justify-between">
+                <div id="quiz-feedback" class="hidden flex items-center gap-3">
+                    <div id="feedback-icon" class="w-12 h-12 rounded-full flex items-center justify-center text-2xl bg-white"></div>
+                    <div>
+                        <h3 id="feedback-title" class="font-black text-xl"></h3>
+                        <p id="feedback-subtitle" class="font-bold text-sm"></p>
+                    </div>
+                </div>
+                <button id="quiz-check-btn" onclick="checkAnswer()" disabled class="w-full sm:w-auto sm:mr-auto px-10 py-3.5 rounded-2xl font-black text-lg bg-gray-200 text-gray-400 border-b-4 border-gray-300 cursor-not-allowed transition">
+                    تحقق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Notification Toast / Message Box (Replaces alert) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-gray-800 text-white px-6 py-3 rounded-2xl font-bold shadow-xl hidden flex items-center gap-3">
+        <i id="toast-icon" class="fa-solid fa-circle-info text-duo-yellow text-xl"></i>
+        <span id="toast-msg">رسالة تنبيه</span>
+    </div>
+
+    <!-- Celebration Modal (Lesson Complete) -->
+    <div id="celebration-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl border-b-8 border-gray-200 transform scale-100 transition-transform">
+            <div class="text-6xl mb-4 animate-bounce">🎉</div>
+            <h2 class="text-3xl font-black text-duo-yellowDark mb-2">عمل رائع جداً!</h2>
+            <p class="text-gray-600 font-bold mb-6">لقد أكملت الدرس بنجاح وتقدمت خطوة نحو الاحتراف!</p>
+            
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <div class="bg-yellow-50 border-2 border-duo-yellow rounded-2xl p-3">
+                    <span class="block text-xs font-extrabold text-duo-yellowDark">نقاط الخبرة</span>
+                    <span class="text-2xl font-black text-duo-yellowDark">+30 XP</span>
+                </div>
+                <div class="bg-blue-50 border-2 border-duo-blue rounded-2xl p-3">
+                    <span class="block text-xs font-extrabold text-duo-blueDark">العملات المكتسبة</span>
+                    <span class="text-2xl font-black text-duo-blueDark">+25 <i class="fa-solid fa-gem text-sm"></i></span>
+                </div>
+            </div>
+
+            <button onclick="finishLesson()" class="w-full bg-duo-green text-white font-black text-lg py-3.5 rounded-2xl btn-3d border-duo-greenDark">
+                متابعة الرحلة
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. AUDIO EFFECTS (Tone.js) ---
+        let audioReady = false;
+        function initAudio() {
+            if (!audioReady) {
+                Tone.start();
+                audioReady = true;
+            }
+        }
+        function playSound(type) {
+            try {
+                initAudio();
+                const synth = new Tone.Synth().toDestination();
+                if (type === 'correct') {
+                    synth.triggerAttackRelease("C5", "8n");
+                    setTimeout(() => synth.triggerAttackRelease("E5", "8n"), 100);
+                    setTimeout(() => synth.triggerAttackRelease("G5", "4n"), 200);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease("C3", "8n");
+                    setTimeout(() => synth.triggerAttackRelease("A2", "4n"), 120);
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease("C5", "16n");
+                    setTimeout(() => synth.triggerAttackRelease("E5", "16n"), 100);
+                    setTimeout(() => synth.triggerAttackRelease("G5", "16n"), 200);
+                    setTimeout(() => synth.triggerAttackRelease("C6", "4n"), 300);
+                }
+            } catch (e) { console.log('Audio muted or unsupported'); }
+        }
+
+        // Speech Synthesis for English Pronunciation
+        function speakEnglish(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // --- 2. APP STATE ---
+        const state = {
+            xp: 450,
+            gems: 150,
+            hearts: 999, // Unlimited free hearts like Duolingo Plus without subscription
+            unlimitedHearts: true,
+            streak: 3,
+            dailyXp: 20,
+            completedLessons: ['L1-1'], // Starts with first lesson done for demo feel
+            ownedItems: []
+        };
+
+        // --- 3. CURRICULUM DATA (5 LEVELS) ---
+        const curriculum = [
+            {
+                id: 1,
+                title: "المستوى التأسيسي",
+                subtitle: "الحروف، التحيات، والأساسيات من الصفر",
+                color: "bg-duo-green",
+                darkColor: "border-duo-greenDark",
+                textColor: "text-duo-green",
+                lessons: [
+                    {
+                        id: "L1-1", title: "التحيات الأساسية", icon: "fa-hand-wave",
+                        questions: [
+                            { q: "كيف تقول 'مرحباً' باللغة الإنجليزية؟", speak: "Hello", options: ["Hello", "Goodbye", "Please", "Thanks"], answer: "Hello" },
+                            { q: "ما معنى كلمة 'Thank you'؟", speak: "Thank you", options: ["شكراً لك", "عفواً", "وداعاً", "صباح الخير"], answer: "شكراً لك" },
+                            { q: "كيف تقول 'صباح الخير'؟", speak: "Good morning", options: ["Good night", "Good morning", "Good bye", "How are you"], answer: "Good morning" }
+                        ]
+                    },
+                    {
+                        id: "L1-2", title: "الأرقام والألوان", icon: "fa-palette",
+                        questions: [
+                            { q: "ما معنى اللون 'Blue'؟", speak: "Blue", options: ["أحمر", "أخضر", "أزرق", "أصفر"], answer: "أزرق" },
+                            { q: "كيف تكتب رقم 'ثلاثة' بالإنجليزية؟", speak: "Three", options: ["One", "Two", "Three", "Four"], answer: "Three" },
+                            { q: "ما معنى 'Red apple'؟", speak: "Red apple", options: ["تفاحة حمراء", "سيارة زرقاء", "قلم أخضر", "موزة صفراء"], answer: "تفاحة حمراء" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "المستوى المبتدئ",
+                subtitle: "بناء الجمل القصيرة والتعريف بالنفس",
+                color: "bg-duo-blue",
+                darkColor: "border-duo-blueDark",
+                textColor: "text-duo-blue",
+                lessons: [
+                    {
+                        id: "L2-1", title: "التعريف بالنفس", icon: "fa-user",
+                        questions: [
+                            { q: "كيف تقول 'اسمي أحمد' بالإنجليزية؟", speak: "My name is Ahmed", options: ["My name is Ahmed", "I am fine", "Where are you", "Nice to meet you"], answer: "My name is Ahmed" },
+                            { q: "ما معنى 'Where are you from?'", speak: "Where are you from?", options: ["كم عمرك؟", "من أين أنت؟", "أين تسكن؟", "كيف حالك؟"], answer: "من أين أنت؟" }
+                        ]
+                    },
+                    {
+                        id: "L2-2", title: "العائلة والأصدقاء", icon: "fa-users",
+                        questions: [
+                            { q: "ما معنى 'Brother'؟", speak: "Brother", options: ["أب", "أم", "أخ", "أخت"], answer: "أخ" },
+                            { q: "كيف تقول 'صديقي'؟", speak: "My friend", options: ["My teacher", "My friend", "My car", "My home"], answer: "My friend" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "المستوى المتوسط",
+                subtitle: "الأزمنة، الحوارات اليومية، والسفر",
+                color: "bg-duo-purple",
+                darkColor: "border-duo-purpleDark",
+                textColor: "text-duo-purple",
+                lessons: [
+                    {
+                        id: "L3-1", title: "في المطار والسفر", icon: "fa-plane",
+                        questions: [
+                            { q: "ما معنى كلمة 'Passport'؟", speak: "Passport", options: ["تذكرة", "جواز سفر", "حقيبة", "مطار"], answer: "جواز سفر" },
+                            { q: "كيف تسأل 'أين البوابة؟'؟", speak: "Where is the gate?", options: ["Where is the gate?", "What time is it?", "I am hungry", "How much is this?"], answer: "Where is the gate?" }
+                        ]
+                    },
+                    {
+                        id: "L3-2", title: "الماضي البسيط", icon: "fa-clock-rotate-left",
+                        questions: [
+                            { q: "ما هو الماضي من الفعل 'Go' (يذهب)؟", speak: "Went", options: ["Goed", "Gone", "Went", "Going"], answer: "Went" },
+                            { q: "ترجم: 'I visited Jeddah yesterday'", speak: "I visited Jeddah yesterday", options: ["سأزور جدة غداً", "زرت جدة أمس", "أنا أعيش في جدة", "جدة مدينة جميلة"], answer: "زرت جدة أمس" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "المستوى الأعلى",
+                subtitle: "التعبيرات الاصطلاحية ومحادثات العمل",
+                color: "bg-duo-orange",
+                darkColor: "border-duo-orangeDark",
+                textColor: "text-duo-orange",
+                lessons: [
+                    {
+                        id: "L4-1", title: "مقابلات العمل", icon: "fa-briefcase",
+                        questions: [
+                            { q: "ما معنى كلمة 'Experience'؟", speak: "Experience", options: ["شهادة", "خبرة", "راتب", "مقابلة"], answer: "خبرة" },
+                            { q: "اختر الجملة الصحيحة لتقديم نفسك مهنياً:", speak: "I am a software engineer", options: ["I am a software engineer", "I make code good", "My work computer", "I like jobs"], answer: "I am a software engineer" }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "المستوى المتقدم",
+                subtitle: "إتقان الطلاقة والمفردات الأكاديمية",
+                color: "bg-duo-red",
+                darkColor: "border-duo-redDark",
+                textColor: "text-duo-red",
+                lessons: [
+                    {
+                        id: "L5-1", title: "التعبيرات المتقدمة", icon: "fa-crown",
+                        questions: [
+                            { q: "ما معنى التعبير 'Piece of cake'؟", speak: "Piece of cake", options: ["قطعة كيك لذيذة", "أمر سهل جداً", "مشكلة معقدة", "مفاجأة سارة"], answer: "أمر سهل جداً" },
+                            { q: "ما مرادف كلمة 'Essential'؟", speak: "Essential", options: ["Crucial", "Optional", "Rare", "Simple"], answer: "Crucial" }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const shopItems = [
+            { id: 'hearts', title: 'قلوب لا نهائية (مفعّلة مجاناً)', desc: 'الموقع مجاني بالكامل بدون أي اشتراك!', price: 0, icon: 'fa-infinity', color: 'text-duo-green' },
+            { id: 'freeze', title: 'تجميد الحماس (Streak Freeze)', desc: 'احمِ سلسلة أيامك المتتالية ليوم واحد', price: 100, icon: 'fa-snowflake', color: 'text-duo-blue' },
+            { id: 'badge_gold', title: 'وسام المتعلم الذهبي', desc: 'يظهر بجانب اسمك في لوحة المتصدرين', price: 250, icon: 'fa-medal', color: 'text-duo-yellow' },
+            { id: 'double_xp', title: 'مضاعف النقاط (XP Boost)', desc: 'احصل على نقاط مضاعفة في الدرس القادم', price: 120, icon: 'fa-bolt', color: 'text-duo-orange' }
+        ];
+
+        const grammarRules = [
+            {
+                title: "1. فعل الكينونة (Verb to Be: am / is / are)",
+                level: "تأسيسي",
+                color: "border-duo-green bg-green-50",
+                badgeColor: "bg-duo-green",
+                desc: "يُستخدم لوصف الشخص أو حالته أو مكانه في الوقت الحاضر.",
+                rules: [
+                    "I + am (أنا أكون)",
+                    "He / She / It + is (هو / هي / لغير العاقل)",
+                    "You / We / They + are (أنت / نحن / هم)"
+                ],
+                examples: [
+                    { en: "I am a student.", ar: "أنا طالب." },
+                    { en: "She is happy today.", ar: "هي سعيدة اليوم." },
+                    { en: "They are my friends.", ar: "هم أصدقائي." }
+                ]
+            },
+            {
+                title: "2. المضارع البسيط (Present Simple)",
+                level: "مبتدئ",
+                color: "border-duo-blue bg-blue-50",
+                badgeColor: "bg-duo-blue",
+                desc: "يُستخدم للتحدث عن العادات اليومية، الروتين، والحقائق العلمية.",
+                rules: [
+                    "مع (He / She / It) نضيف حرف (s) لنهاية الفعل.",
+                    "مع (I / You / We / They) يبقى الفعل كما هو بدون إضافات."
+                ],
+                examples: [
+                    { en: "I drink coffee every morning.", ar: "أنا أشرب القهوة كل صباح." },
+                    { en: "He plays football on Friday.", ar: "هو يلعب كرة القدم يوم الجمعة." }
+                ]
+            },
+            {
+                title: "3. الماضي البسيط (Past Simple)",
+                level: "متوسط",
+                color: "border-duo-purple bg-purple-50",
+                badgeColor: "bg-duo-purple",
+                desc: "يُستخدم للتحدث عن حدث بدأ وانتهى في الماضي (مثل أمس أو الأسبوع الماضي).",
+                rules: [
+                    "الأفعال المنتظمة نضيف لها (ed) مثل: play → played.",
+                    "الأفعال الشاذة يتغير شكلها مثل: go → went."
+                ],
+                examples: [
+                    { en: "We visited Jeddah yesterday.", ar: "زرنا جدة أمس." },
+                    { en: "She went to the mall.", ar: "هي ذهبت إلى المول." }
+                ]
+            },
+            {
+                title: "4. حروف الجر للمكان والزمان (in / on / at)",
+                level: "متوسط",
+                color: "border-duo-orange bg-orange-50",
+                badgeColor: "bg-duo-orange",
+                desc: "قاعدة سهلة جداً لتذكر استخدام حروف الجر بدقة.",
+                rules: [
+                    "in: مع الشهور، السنوات، والمدن (in 2026 / in Riyadh).",
+                    "on: مع أيام الأسبوع والأسطح (on Monday / on the table).",
+                    "at: مع الساعات المحددة والأماكن الدقيقة (at 5:00 PM / at home)."
+                ],
+                examples: [
+                    { en: "The meeting is at 3 PM.", ar: "الاجتماع الساعة 3 مساءً." },
+                    { en: "See you on Sunday.", ar: "أراك يوم الأحد." }
+                ]
+            }
+        ];
+
+        const competitors = [
+            { name: "سارة العتيبي", xp: 1420, avatar: "👩🏻‍💻" },
+            { name: "فيصل الحربي", xp: 1180, avatar: "👨🏻‍🚀" },
+            { name: "نورة القحطاني", xp: 940, avatar: "👩🏻‍🎓" },
+            { name: "أنت (البطل)", xp: state.xp, avatar: "🦉", isUser: true },
+            { name: "خالد الدوسري", xp: 390, avatar: "👨🏻‍🎨" },
+            { name: "ريم الشمري", xp: 210, avatar: "👩🏻‍🔬" }
+        ];
+
+        // --- 4. UI RENDERING FUNCTIONS ---
+        function updateStatsUI() {
+            document.getElementById('stat-xp').textContent = state.xp;
+            document.getElementById('stat-gems').textContent = state.gems;
+            document.getElementById('shop-gems').textContent = state.gems;
+            document.getElementById('stat-hearts').textContent = state.unlimitedHearts ? '∞' : state.hearts;
+            document.getElementById('stat-streak').textContent = state.streak;
+
+            const goalPercent = Math.min(100, Math.round((state.dailyXp / 50) * 100));
+            document.getElementById('daily-goal-bar').style.width = `${goalPercent}%`;
+            document.getElementById('daily-goal-text').textContent = state.dailyXp;
+        }
+
+        function renderLearningPath() {
+            const container = document.getElementById('learning-path');
+            if (!container) return;
+            container.innerHTML = curriculum.map(level => `
+                <div class="space-y-6">
+                    <!-- Level Header Banner -->
+                    <div class="${level.color} text-white rounded-3xl p-5 border-b-4 ${level.darkColor} shadow-sm flex items-center justify-between">
+                        <div>
+                            <h3 class="font-black text-xl sm:text-2xl">${level.title}</h3>
+                            <p class="text-white/90 text-sm font-bold">${level.subtitle}</p>
+                        </div>
+                        <button onclick="switchView('grammar')" class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-2xl text-sm font-extrabold transition flex items-center gap-2 border-2 border-white/30">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span class="hidden sm:inline">دليل القواعد</span>
+                        </button>
+                    </div>
+
+                    <!-- Winding Lesson Nodes -->
+                    <div class="flex flex-col items-center gap-6 py-2">
+                        ${level.lessons.map((lesson, idx) => {
+                            const isDone = state.completedLessons.includes(lesson.id);
+                            const offsetClass = idx % 2 === 0 ? 'translate-x-0' : (idx % 4 === 1 ? '-translate-x-8 sm:-translate-x-12' : 'translate-x-8 sm:translate-x-12');
+                            return `
+                                <div class="flex flex-col items-center ${offsetClass}">
+                                    <button onclick="startLesson(${level.id}, '${lesson.id}')"
+                                        class="w-20 h-20 rounded-full flex items-center justify-center text-white text-3xl btn-3d-lg ${isDone ? 'bg-duo-yellow border-duo-yellowDark' : `${level.color} ${level.darkColor} node-pulse`} transition transform hover:scale-105 cursor-pointer relative">
+                                        <i class="fa-solid ${isDone ? 'fa-check' : lesson.icon}"></i>
+                                    </button>
+                                    <span class="mt-2 font-extrabold text-sm text-gray-700 bg-white px-3 py-1 rounded-full border border-gray-200 shadow-sm">${lesson.title}</span>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderLeaderboard() {
+            const container = document.getElementById('leaderboard-list');
+            if (!container) return;
+            const list = competitors.map(c => c.isUser ? { ...c, xp: state.xp } : c)
+                                    .sort((a, b) => b.xp - a.xp);
+            container.innerHTML = list.map((user, index) => {
+                const rank = index + 1;
+                const rankBadge = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+                return `
+                    <div class="flex items-center justify-between p-4 ${user.isUser ? 'bg-blue-50 border-r-4 border-duo-blue' : 'bg-white'}">
+                        <div class="flex items-center gap-4">
+                            <span class="w-8 text-center font-black text-xl text-gray-500">${rankBadge}</span>
+                            <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-2xl border-2 border-gray-200">${user.avatar}</div>
+                            <div>
+                                <p class="font-black text-gray-800">${user.name} ${user.isUser ? '<span class="text-xs bg-duo-blue text-white px-2 py-0.5 rounded-full mr-1">أنت</span>' : ''}</p>
+                                <p class="text-xs font-bold text-gray-500">المنافسة الأسبوعية</p>
+                            </div>
+                        </div>
+                        <div class="font-black text-duo-yellowDark text-lg">
+                            ${user.xp} <span class="text-xs text-gray-400">XP</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderShop() {
+            const container = document.getElementById('shop-items');
+            if (!container) return;
+            container.innerHTML = shopItems.map(item => `
+                <div class="bg-white border-2 border-gray-200 rounded-3xl p-5 flex flex-col justify-between gap-4 shadow-sm">
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gray-50 border-2 border-gray-100 flex items-center justify-center text-3xl ${item.color} shrink-0">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-gray-800 text-lg">${item.title}</h4>
+                            <p class="text-gray-500 text-sm font-bold mt-1">${item.desc}</p>
+                        </div>
+                    </div>
+                    <button onclick="buyItem('${item.id}', ${item.price})"
+                        class="w-full py-3 rounded-2xl font-black text-base btn-3d ${item.price === 0 ? 'bg-duo-green text-white border-duo-greenDark' : 'bg-duo-blue text-white border-duo-blueDark'} flex items-center justify-center gap-2">
+                        ${item.price === 0 ? 'مفعّل مجاناً ♾️' : `شراء مقابل ${item.price} <i class="fa-solid fa-gem text-blue-200"></i>`}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderGrammar() {
+            const container = document.getElementById('grammar-list');
+            if (!container) return;
+            container.innerHTML = grammarRules.map(item => `
+                <div class="bg-white border-2 border-gray-200 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-black text-xl text-gray-800">${item.title}</h3>
+                        <span class="${item.badgeColor} text-white text-xs font-extrabold px-3 py-1 rounded-full">${item.level}</span>
+                    </div>
+                    <p class="text-gray-600 font-bold text-sm sm:text-base">${item.desc}</p>
+                    <div class="border-r-4 ${item.color} p-4 rounded-xl space-y-1.5">
+                        ${item.rules.map(r => `<div class="font-bold text-gray-700 text-sm">• ${r}</div>`).join('')}
+                    </div>
+                    <div class="space-y-2 pt-2">
+                        <h4 class="font-extrabold text-sm text-gray-500">أمثلة مع النطق الصوتي:</h4>
+                        ${item.examples.map(ex => `
+                            <div class="flex items-center justify-between bg-gray-50 border border-gray-200 rounded-2xl p-3">
+                                <div>
+                                    <p class="font-english font-extrabold text-gray-800 text-left" dir="ltr">${ex.en}</p>
+                                    <p class="text-gray-500 text-xs font-bold">${ex.ar}</p>
+                                </div>
+                                <button onclick="speakEnglish('${ex.en.replace(/'/g, "\\'")}')" class="w-10 h-10 bg-duo-blue text-white rounded-xl flex items-center justify-center btn-3d border-duo-blueDark hover:opacity-90" title="استمع للنطق">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- 5. NAVIGATION ---
+        function switchView(viewName) {
+            ['learn', 'grammar', 'speaking', 'leaderboard', 'shop'].forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.add('hidden');
+            });
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+            // Update desktop active nav styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = "nav-btn flex items-center gap-4 px-4 py-3 rounded-2xl font-extrabold text-lg border-2 border-transparent hover:bg-gray-100 transition text-gray-500";
+            });
+            const activeDesktop = document.getElementById(`nav-${viewName}`);
+            if(activeDesktop) {
+                activeDesktop.className = "nav-btn flex items-center gap-4 px-4 py-3 rounded-2xl font-extrabold text-lg border-2 border-duo-blue/30 bg-blue-50 text-duo-blue transition";
+            }
+
+            if (viewName === 'grammar') renderGrammar();
+            if (viewName === 'speaking') renderSpeakingLab();
+            if (viewName === 'leaderboard') renderLeaderboard();
+            if (viewName === 'shop') renderShop();
+        }
+
+        // --- 5.5 SPEAKING LAB & STORIES (COMPETITIVE FEATURE) ---
+        const speakingSentences = [
+            { en: "Good morning, how are you today?", ar: "صباح الخير، كيف حالك اليوم؟" },
+            { en: "I would like a cup of coffee, please.", ar: "أرغب في كوب من القهوة، من فضلك." },
+            { en: "Where is the nearest metro station?", ar: "أين أقرب محطة مترو؟" },
+            { en: "I am learning English every single day.", ar: "أنا أتعلم اللغة الإنجليزية كل يوم." }
+        ];
+        let currentSpeakIdx = 0;
+
+        const interactiveStories = [
+            {
+                title: "في المقهى (At the Cafe)",
+                level: "مبتدئ",
+                color: "border-duo-blue bg-blue-50",
+                lines: [
+                    { speaker: "النادل", en: "Welcome! What can I get for you?", ar: "أهلاً بك! ماذا تحب أن تطلب؟" },
+                    { speaker: "أنت", en: "Can I have an iced latte, please?", ar: "ممكن آيس لاتيه، من فضلك؟" },
+                    { speaker: "النادل", en: "Sure! That will be 15 riyals.", ar: "بالتأكيد! الحساب 15 ريالاً." }
+                ]
+            },
+            {
+                title: "في المطار (At the Airport)",
+                level: "متوسط",
+                color: "border-duo-purple bg-purple-50",
+                lines: [
+                    { speaker: "الموظف", en: "May I see your passport and ticket?", ar: "هل يمكنني رؤية جواز سفرك وتذكرتك؟" },
+                    { speaker: "أنت", en: "Here you go. Which gate is it?", ar: "تفضل. أي بوابة هي؟" },
+                    { speaker: "الموظف", en: "It is Gate 12. Have a safe flight!", ar: "إنها البوابة 12. رحلة آمنة!" }
+                ]
+            }
+        ];
+
+        function renderSpeakingLab() {
+            const s = speakingSentences[currentSpeakIdx];
+            document.getElementById('speak-target-en').textContent = s.en;
+            document.getElementById('speak-target-ar').textContent = s.ar;
+            document.getElementById('speak-counter').textContent = `${currentSpeakIdx + 1} / ${speakingSentences.length}`;
+
+            const storiesContainer = document.getElementById('stories-list');
+            storiesContainer.innerHTML = interactiveStories.map(story => `
+                <div class="bg-white border-2 border-gray-200 rounded-3xl p-5 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-black text-lg text-gray-800">${story.title}</h4>
+                        <span class="text-xs font-extrabold px-3 py-1 rounded-full ${story.color} border">${story.level}</span>
+                    </div>
+                    <div class="space-y-2">
+                        ${story.lines.map(line => `
+                            <div class="flex items-center justify-between bg-gray-50 border border-gray-200 rounded-2xl p-3">
+                                <div>
+                                    <span class="text-xs font-black text-duo-blue block mb-0.5">${line.speaker}</span>
+                                    <p class="font-english font-extrabold text-gray-800 text-left" dir="ltr">${line.en}</p>
+                                    <p class="text-gray-500 text-xs font-bold">${line.ar}</p>
+                                </div>
+                                <button onclick="speakEnglish('${line.en.replace(/'/g, "\\'")}')" class="w-10 h-10 bg-duo-green text-white rounded-xl flex items-center justify-center btn-3d border-duo-greenDark shrink-0" title="استمع">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function speakTargetSentence() {
+            speakEnglish(speakingSentences[currentSpeakIdx].en);
+        }
+
+        function nextSpeakSentence() {
+            currentSpeakIdx = (currentSpeakIdx + 1) % speakingSentences.length;
+            document.getElementById('speech-result').classList.add('hidden');
+            renderSpeakingLab();
+        }
+
+        function startSpeechCheck() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const resultBox = document.getElementById('speech-result');
+            const micBtnText = document.getElementById('mic-btn-text');
+
+            if (!SpeechRecognition) {
+                resultBox.className = "rounded-2xl p-4 font-bold text-sm bg-yellow-50 text-duo-yellowDark border-2 border-duo-yellow";
+                resultBox.textContent = "متصفحك الحالي لا يدعم التعرف على الصوت. جرّب متصفح Chrome أو Edge للاستمتاع بميزة تقييم النطق.";
+                resultBox.classList.remove('hidden');
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+
+            micBtnText.textContent = "جاري الاستماع...";
+            resultBox.classList.add('hidden');
+
+            recognition.onresult = (event) => {
+                const spoken = event.results[0][0].transcript.toLowerCase().replace(/[^a-z0-9\s]/g, '');
+                const target = speakingSentences[currentSpeakIdx].en.toLowerCase().replace(/[^a-z0-9\s]/g, '');
+                
+                const spokenWords = spoken.split(' ');
+                const targetWords = target.split(' ');
+                let matches = 0;
+                targetWords.forEach(w => { if (spokenWords.includes(w)) matches++; });
+                const score = Math.round((matches / targetWords.length) * 100);
+
+                if (score >= 60) {
+                    playSound('correct');
+                    state.xp += 15;
+                    state.dailyXp += 15;
+                    updateStatsUI();
+                    resultBox.className = "rounded-2xl p-4 font-bold text-sm sm:text-base bg-green-100 text-duo-greenDark border-2 border-duo-green";
+                    resultBox.innerHTML = `ممتاز! دقة نطقك: <b>${score}%</b> 🎉 (+15 XP)<br><span class="text-xs font-english" dir="ltr">سمعتك تقول: "${event.results[0][0].transcript}"</span>`;
+                } else {
+                    playSound('wrong');
+                    resultBox.className = "rounded-2xl p-4 font-bold text-sm sm:text-base bg-red-100 text-duo-redDark border-2 border-duo-red";
+                    resultBox.innerHTML = `محاولة جيدة! دقة نطقك: <b>${score}%</b>. استمع للجملة وحاول مرة أخرى.<br><span class="text-xs font-english" dir="ltr">سمعتك تقول: "${event.results[0][0].transcript}"</span>`;
+                }
+                resultBox.classList.remove('hidden');
+                micBtnText.textContent = "اضغط وتحدث";
+            };
+
+            recognition.onerror = () => {
+                micBtnText.textContent = "اضغط وتحدث";
+                showToast("لم أتمكن من سماعك، تأكد من السماح للميكروفون.", "fa-microphone-slash text-duo-red");
+            };
+
+            recognition.onend = () => {
+                micBtnText.textContent = "اضغط وتحدث";
+            };
+
+            recognition.start();
+        }
+
+        // --- 6. QUIZ ENGINE ---
+        let activeLesson = null;
+        let currentQuestionIndex = 0;
+        let selectedOption = null;
+        let isAnswered = false;
+
+        function startLesson(levelId, lessonId) {
+            if (state.hearts <= 0) {
+                showToast("لقد نفدت قلوبك! قم بشراء قلوب من متجر الجوائز.", "fa-heart-crack text-duo-red");
+                switchView('shop');
+                return;
+            }
+            const level = curriculum.find(l => l.id === levelId);
+            activeLesson = level.lessons.find(les => les.id === lessonId);
+            currentQuestionIndex = 0;
+
+            document.getElementById('quiz-level-badge').textContent = level.title;
+            document.getElementById('quiz-modal').classList.remove('hidden');
+            document.getElementById('quiz-modal').classList.add('flex');
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = activeLesson.questions[currentQuestionIndex];
+            selectedOption = null;
+            isAnswered = false;
+
+            document.getElementById('quiz-hearts').textContent = state.unlimitedHearts ? '∞' : state.hearts;
+            const progress = ((currentQuestionIndex) / activeLesson.questions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progress}%`;
+
+            document.getElementById('quiz-question').textContent = q.q;
+            
+            // Show speak button if English text exists
+            const speakBtn = document.getElementById('quiz-speak-btn');
+            if (q.speak) {
+                speakBtn.classList.remove('hidden');
+                speakBtn.setAttribute('data-text', q.speak);
+            } else {
+                speakBtn.classList.add('hidden');
+            }
+
+            // Render Options
+            const optsContainer = document.getElementById('quiz-options');
+            optsContainer.innerHTML = q.options.map(opt => `
+                <button onclick="selectOption(this, '${opt.replace(/'/g, "\\'")}')" 
+                    class="opt-btn p-4 rounded-2xl border-2 border-gray-200 border-b-4 text-right font-extrabold text-lg text-gray-700 hover:bg-gray-50 transition flex items-center justify-between">
+                    <span>${opt}</span>
+                    <div class="w-6 h-6 rounded-full border-2 border-gray-200"></div>
+                </button>
+            `).join('');
+
+            // Reset Footer
+            const footer = document.getElementById('quiz-footer');
+            footer.className = "border-t-2 border-gray-200 py-6 px-4 bg-white transition-colors duration-200";
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            
+            const checkBtn = document.getElementById('quiz-check-btn');
+            checkBtn.textContent = "تحقق";
+            checkBtn.disabled = true;
+            checkBtn.className = "w-full sm:w-auto sm:mr-auto px-10 py-3.5 rounded-2xl font-black text-lg bg-gray-200 text-gray-400 border-b-4 border-gray-300 cursor-not-allowed transition";
+        }
+
+        function speakCurrentWord() {
+            const text = document.getElementById('quiz-speak-btn').getAttribute('data-text');
+            if (text) speakEnglish(text);
+        }
+
+        function selectOption(btn, value) {
+            if (isAnswered) return;
+            selectedOption = value;
+
+            document.querySelectorAll('.opt-btn').forEach(b => {
+                b.className = "opt-btn p-4 rounded-2xl border-2 border-gray-200 border-b-4 text-right font-extrabold text-lg text-gray-700 hover:bg-gray-50 transition flex items-center justify-between";
+            });
+            btn.className = "opt-btn p-4 rounded-2xl border-2 border-duo-blue bg-blue-50 border-b-4 border-duo-blueDark text-right font-extrabold text-lg text-duo-blue transition flex items-center justify-between";
+
+            const checkBtn = document.getElementById('quiz-check-btn');
+            checkBtn.disabled = false;
+            checkBtn.className = "w-full sm:w-auto sm:mr-auto px-10 py-3.5 rounded-2xl font-black text-lg bg-duo-green text-white border-b-4 border-duo-greenDark btn-3d cursor-pointer";
+        }
+
+        function checkAnswer() {
+            const q = activeLesson.questions[currentQuestionIndex];
+            const footer = document.getElementById('quiz-footer');
+            const feedback = document.getElementById('quiz-feedback');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackSubtitle = document.getElementById('feedback-subtitle');
+            const checkBtn = document.getElementById('quiz-check-btn');
+
+            if (!isAnswered) {
+                isAnswered = true;
+                const isCorrect = selectedOption === q.answer;
+                feedback.classList.remove('hidden');
+
+                if (isCorrect) {
+                    playSound('correct');
+                    footer.className = "border-t-2 border-green-200 py-6 px-4 bg-green-100 transition-colors duration-200";
+                    feedbackIcon.innerHTML = `<i class="fa-solid fa-check text-duo-green"></i>`;
+                    feedbackTitle.textContent = "إجابة رائعة وممتازة!";
+                    feedbackTitle.className = "font-black text-xl text-duo-greenDark";
+                    feedbackSubtitle.textContent = "استمر في هذا الأداء المذهل.";
+                    feedbackSubtitle.className = "font-bold text-sm text-duo-greenDark";
+                    checkBtn.className = "w-full sm:w-auto sm:mr-auto px-10 py-3.5 rounded-2xl font-black text-lg bg-duo-green text-white border-b-4 border-duo-greenDark btn-3d cursor-pointer";
+                } else {
+                    playSound('wrong');
+                    if (!state.unlimitedHearts) {
+                        state.hearts = Math.max(0, state.hearts - 1);
+                    }
+                    updateStatsUI();
+                    document.getElementById('quiz-hearts').textContent = state.unlimitedHearts ? '∞' : state.hearts;
+
+                    footer.className = "border-t-2 border-red-200 py-6 px-4 bg-red-100 transition-colors duration-200";
+                    feedbackIcon.innerHTML = `<i class="fa-solid fa-xmark text-duo-red"></i>`;
+                    feedbackTitle.textContent = "إجابة غير صحيحة!";
+                    feedbackTitle.className = "font-black text-xl text-duo-redDark";
+                    feedbackSubtitle.textContent = `الإجابة الصحيحة هي: ${q.answer}`;
+                    feedbackSubtitle.className = "font-bold text-sm text-duo-redDark";
+                    checkBtn.className = "w-full sm:w-auto sm:mr-auto px-10 py-3.5 rounded-2xl font-black text-lg bg-duo-red text-white border-b-4 border-duo-redDark btn-3d cursor-pointer";
+                }
+
+                checkBtn.textContent = "متابعة";
+            } else {
+                // Move to next question or finish
+                if (state.hearts <= 0) {
+                    closeQuiz();
+                    showToast("نفدت قلوبك! اشترِ قلوباً جديدة من المتجر.", "fa-heart-crack text-duo-red");
+                    switchView('shop');
+                    return;
+                }
+
+                currentQuestionIndex++;
+                if (currentQuestionIndex < activeLesson.questions.length) {
+                    loadQuestion();
+                } else {
+                    // Lesson Complete!
+                    document.getElementById('quiz-progress-bar').style.width = '100%';
+                    playSound('win');
+                    document.getElementById('celebration-modal').classList.remove('hidden');
+                    document.getElementById('celebration-modal').classList.add('flex');
+                }
+            }
+        }
+
+        function finishLesson() {
+            state.xp += 30;
+            state.dailyXp += 30;
+            state.gems += 25;
+            if (!state.completedLessons.includes(activeLesson.id)) {
+                state.completedLessons.push(activeLesson.id);
+            }
+            
+            document.getElementById('celebration-modal').classList.add('hidden');
+            document.getElementById('celebration-modal').classList.remove('flex');
+            closeQuiz();
+            updateStatsUI();
+            renderLearningPath();
+        }
+
+        function closeQuiz() {
+            document.getElementById('quiz-modal').classList.add('hidden');
+            document.getElementById('quiz-modal').classList.remove('flex');
+        }
+
+        // --- 7. SHOP LOGIC ---
+        function buyItem(id, price) {
+            if (id === 'hearts') {
+                showToast("القلوب لا نهائية ومفعّلة لك مجاناً بدون أي اشتراك! ♾️❤️", "fa-infinity text-duo-green");
+                playSound('correct');
+                return;
+            }
+            if (state.gems < price) {
+                showToast("عملاتك غير كافية! أكمل الدروس لكسب المزيد.", "fa-circle-exclamation text-duo-yellow");
+                return;
+            }
+            state.gems -= price;
+            showToast("تم الشراء بنجاح! مبروك الجائزة الجديدة 🎉", "fa-gift text-duo-green");
+            playSound('correct');
+            updateStatsUI();
+        }
+
+        function showToast(msg, iconClass) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').className = `fa-solid ${iconClass} text-xl`;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // Initialize App
+        window.onload = function() {
+            updateStatsUI();
+            renderLearningPath();
+            renderGrammar();
+        };
+    </script>
+</body>
+</html>
